@@ -139,6 +139,17 @@ export function decide(claim: Claim, facts: Facts, duplicateIds: string[]): Resu
   };
 }
 
+/** Used when the document could not be processed: a person decides instead. */
+export function failedResult(claim: Claim, error: string): Result {
+  return {
+    id: claim.id,
+    category: "other",
+    amountEur: cents(claim.amountEur || 0) / 100, // taken from the claim, the document was not read
+    decision: "MANUAL_REVIEW",
+    reasoning: `${error}: check the category, the amount and the policy rules on the document by hand.`,
+  };
+}
+
 export type DocumentIdentity = { id: string; text: string; vendor?: string; documentNumber?: string };
 
 /**

@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { applyPolicy, decide, findDuplicates, mainCategory } from "../src/decision.js";
+import { withRetry } from "../src/ai.js";
+import { applyPolicy, decide, failedResult, findDuplicates, mainCategory } from "../src/decision.js";
 import type { Category, Facts } from "../src/facts.js";
 import { parseCsv, type Claim } from "../src/load.js";
+import { toCsv } from "../src/output.js";
 
 // Facts as the AI would return them, so no AI call is needed.
 function facts(category: Category, amount: number, changes: Partial<Facts> = {}): Facts {
@@ -166,5 +168,45 @@ describe("output and input", () => {
       ["id", "description"],
       ["1", 'Lunch, "Beta" Ltd'],
     ]);
+  });
+});
+
+describe("errors", () => {
+  // Fails with the given HTTP status a number of times, then succeeds.
+  function failing(status: number, times: number) {
+    let calls = 0;
+    const request = async () => {
+      calls++;
+      if (calls <= times) throw Object.assign(new Error("API error"), { status });
+      return "ok";
+    };
+    return { request, calls: () => calls };
+  }
+
+  it.each([429, 503])("retries after a temporary %i error", async (status) => {
+    const api = failing(status, 2);
+    expect(await withRetry(api.request, [0, 0, 0])).toBe("ok");
+    expect(api.calls()).toBe(3);
+  });
+
+  it("gives up after the last delay", async () => {
+    const api = failing(429, 10);
+    await expect(withRetry(api.request, [0, 0, 0])).rejects.toThrow("API error");
+    expect(api.calls()).toBe(4);
+  });
+
+  it("does not retry a permanent error such as an invalid key", async () => {
+    const api = failing(401, 1);
+    await expect(withRetry(api.request, [0, 0, 0])).rejects.toThrow("API error");
+    expect(api.calls()).toBe(1);
+  });
+
+  it("sends a claim to review when the AI fails, and escapes the CSV", () => {
+    const result = failedResult(claim(18), "AI extraction failed");
+    expect(result).toMatchObject({ decision: "MANUAL_REVIEW", amountEur: 18 });
+    expect(toCsv([result])).toBe(
+      "id,category,amount_eur,decision,reasoning\n" +
+        "1,other,18.00,MANUAL_REVIEW,\"AI extraction failed: check the category, the amount and the policy rules on the document by hand.\"\n",
+    );
   });
 });
