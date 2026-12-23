@@ -87,6 +87,8 @@ export function applyPolicy(claim: Claim, facts: Facts, duplicateIds: string[]):
   }
 
   // 4. Limits, each applied only to the line items of its own category.
+  // Every check that passes is noted, to explain an approval.
+  const passed: string[] = [];
   const mealTotal = totalFor(facts, "meal");
   if (mealTotal > MEAL_LIMIT) {
     if (!facts.is_client_meal) {
@@ -99,6 +101,10 @@ export function applyPolicy(claim: Claim, facts: Facts, duplicateIds: string[]):
       return review("The client's name is missing: check with the employee which client attended the meal.");
     }
   }
+  if (mealTotal > 0) {
+    const limit = facts.is_client_meal && facts.client_name?.trim() ? CLIENT_MEAL_LIMIT : MEAL_LIMIT;
+    passed.push(`the meal costs ${eur(mealTotal)} (limit ${eur(limit)})`);
+  }
 
   const accommodationTotal = totalFor(facts, "accommodation");
   if (accommodationTotal > 0) {
@@ -109,11 +115,15 @@ export function applyPolicy(claim: Claim, facts: Facts, duplicateIds: string[]):
     if (perNight > ACCOMMODATION_LIMIT_PER_NIGHT) {
       return reject(`Accommodation costs ${eur(perNight)} per night, over the ${eur(ACCOMMODATION_LIMIT_PER_NIGHT)} limit.`);
     }
+    passed.push(`accommodation costs ${eur(perNight)} per night (limit ${eur(ACCOMMODATION_LIMIT_PER_NIGHT)})`);
   }
 
   const purchaseTotal = totalFor(facts, "equipment", "software", "services");
   if (purchaseTotal > PURCHASE_LIMIT) {
     return review(`Equipment, software and services cost ${eur(purchaseTotal)}, over the ${eur(PURCHASE_LIMIT)} limit: check that the purchase was needed and approved.`);
+  }
+  if (purchaseTotal > 0) {
+    passed.push(`the purchase costs ${eur(purchaseTotal)} (limit ${eur(PURCHASE_LIMIT)})`);
   }
 
   // 5. Cases the policy does not cover.
@@ -124,7 +134,9 @@ export function applyPolicy(claim: Claim, facts: Facts, duplicateIds: string[]):
     return review("The policy has no rule for this type of expense: check if it can be reimbursed.");
   }
 
-  return approve("The expense is within the policy.");
+  if (isPublicTransport) passed.push("public transport is always approved");
+  if (facts.is_taxi) passed.push("the taxi ride was for business");
+  return approve(`Within the policy: ${passed.join(", ")}.`);
 }
 
 /** Combines the policy verdict with the AI summary into one output row. */

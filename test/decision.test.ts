@@ -159,7 +159,7 @@ describe("output and input", () => {
       category: "meal",
       amountEur: 24.8,
       decision: "APPROVED",
-      reasoning: "Test expense. The expense is within the policy.",
+      reasoning: "Test expense. Within the policy: the meal costs 24.80 EUR (limit 30.00 EUR).",
     });
   });
 

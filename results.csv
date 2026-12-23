@@ -1,0 +1,41 @@
+id,category,amount_eur,decision,reasoning
+1,meal,22.00,REJECTED,"Draft beer and plum brandy were purchased for a client lunch at Hmelj Pub. The document contains alcohol, which is not reimbursed."
+2,software,480.00,MANUAL_REVIEW,"An annual software development tool license was purchased. Equipment, software and services cost 480.00 EUR, over the 200.00 EUR limit: check that the purchase was needed and approved."
+3,accommodation,110.00,APPROVED,One night of accommodation at a hotel in Belgrade for a conference. Within the policy: accommodation costs 110.00 EUR per night (limit 120.00 EUR).
+4,meal,60.00,APPROVED,"Lunch consisting of grilled sea bass, salad, and water at Terasa Restaurant. Within the policy: the meal costs 60.00 EUR (limit 80.00 EUR)."
+5,services,150.00,APPROVED,Rented a conference room for a client presentation. Within the policy: the purchase costs 150.00 EUR (limit 200.00 EUR).
+6,meal,25.00,APPROVED,"Lunch including vegetable pasta, Greek salad, and lemonade was purchased at Mala Kuhinja Bistro. Within the policy: the meal costs 25.00 EUR (limit 30.00 EUR)."
+7,software,80.00,APPROVED,An annual license for project management software for one user was purchased for 80.00 EUR. Within the policy: the purchase costs 80.00 EUR (limit 200.00 EUR).
+8,meal,18.00,MANUAL_REVIEW,"Lunch consisting of chicken soup, a burger patty with a side dish, and apple juice at Kod Lale Restaurant. The same document was also submitted in claim 23: check which claim is valid and that it is paid only once."
+9,meal,95.00,REJECTED,"Lunch with a client at Dunavska Terasa Restaurant. The client meal costs 95.00 EUR, over the 80.00 EUR limit."
+10,equipment,90.00,REJECTED,"A wireless game controller and a video game were purchased. This is a personal expense, which is not reimbursed."
+11,services,60.00,MANUAL_REVIEW,Plus Agency invoiced 60.00 EUR for services as agreed. The business purpose is not clear: ask the employee what was bought and why it was needed for work.
+12,equipment,200.00,APPROVED,A mechanical keyboard and a wireless mouse were purchased. Within the policy: the purchase costs 200.00 EUR (limit 200.00 EUR).
+13,transport,10.00,MANUAL_REVIEW,A bus ticket from Novi Sad to the Belgrade airport was purchased. The claim says 30.00 EUR but the document says 10.00 EUR: check the correct amount with the employee.
+14,software,49.00,APPROVED,Bought a single-seat UI icon pack software license. Within the policy: the purchase costs 49.00 EUR (limit 200.00 EUR).
+15,equipment,-20.00,MANUAL_REVIEW,A credit note for a refunded wireless mouse. This is a credit note: check which original expense it refunds and that it is booked correctly.
+16,accommodation,115.00,APPROVED,One night of accommodation at Hotel Alpenblick in Vienna for a trade fair. Within the policy: accommodation costs 115.00 EUR per night (limit 120.00 EUR).
+17,accommodation,140.00,APPROVED,"Hotel accommodation for 1 night, dinner, and parking were purchased during a business trip to Belgrade. Within the policy: the meal costs 20.00 EUR (limit 30.00 EUR), accommodation costs 110.00 EUR per night (limit 120.00 EUR)."
+18,equipment,450.00,MANUAL_REVIEW,"A 14-inch laptop was purchased from TechShop. Equipment, software and services cost 450.00 EUR, over the 200.00 EUR limit: check that the purchase was needed and approved."
+19,meal,24.80,APPROVED,Lunch including pasta and water was purchased at The Brew Café with client Muller GmbH. Within the policy: the meal costs 24.80 EUR (limit 80.00 EUR).
+20,transport,14.00,APPROVED,A taxi ride was purchased for a business meeting. Within the policy: the taxi ride was for business.
+21,services,40.00,MANUAL_REVIEW,Business card printing was purchased from Print Studio Plus for 40.00 EUR. The same document was also submitted in claim 25: check which claim is valid and that it is paid only once.
+22,accommodation,300.00,REJECTED,"Two nights of hotel accommodation were purchased for a client meeting in Amsterdam. Accommodation costs 150.00 EUR per night, over the 120.00 EUR limit."
+23,meal,18.00,MANUAL_REVIEW,"Lunch consisting of chicken soup, a burger patty with a side dish, and apple juice at Kod Lale Restaurant. The same document was also submitted in claim 8: check which claim is valid and that it is paid only once."
+24,transport,9.00,APPROVED,An airport bus ticket from the airport to the city centre in Budapest was purchased. Within the policy: public transport is always approved.
+25,services,40.00,MANUAL_REVIEW,Business card printing purchased from Print Studio Plus for 40.00 EUR. The same document was also submitted in claim 21: check which claim is valid and that it is paid only once.
+26,services,150.00,APPROVED,An online course and a technical book were purchased from EduPoint d.o.o. Within the policy: the purchase costs 150.00 EUR (limit 200.00 EUR).
+27,services,100.00,APPROVED,Contract translation services were purchased from Rec Translation Agency. Within the policy: the purchase costs 100.00 EUR (limit 200.00 EUR).
+28,meal,40.00,REJECTED,"Dinner consisting of beef steak, salad, and water purchased at Stari Grad Restaurant. The meal costs 40.00 EUR, over the 30.00 EUR limit."
+29,other,45.00,MANUAL_REVIEW,Two unspecified items were purchased at Mix Store. The business purpose is not clear: ask the employee what was bought and why it was needed for work.
+30,equipment,530.00,MANUAL_REVIEW,"A laptop, a software license, and installation services were purchased for a new colleague. Equipment, software and services cost 530.00 EUR, over the 200.00 EUR limit: check that the purchase was needed and approved."
+31,services,35.00,APPROVED,A coworking day pass in Ljubljana was purchased for remote work. Within the policy: the purchase costs 35.00 EUR (limit 200.00 EUR).
+32,transport,12.00,APPROVED,One-way bus ticket from Novi Sad to Belgrade. Within the policy: public transport is always approved.
+33,transport,12.00,MANUAL_REVIEW,"A taxi ride was purchased in Novi Sad. It is not clear that this taxi ride was for business: check the time, the route and the reason for the ride."
+34,equipment,150.00,APPROVED,A 24-inch Full HD monitor was purchased for work. Within the policy: the purchase costs 150.00 EUR (limit 200.00 EUR).
+35,software,-12.00,MANUAL_REVIEW,A credit note for a cancelled CloudNote Pro plan subscription. This is a credit note: check which original expense it refunds and that it is booked correctly.
+36,services,120.00,APPROVED,Workshop room rental for a team workshop. Within the policy: the purchase costs 120.00 EUR (limit 200.00 EUR).
+37,transport,59.90,APPROVED,A train ticket from Berlin to Hamburg was purchased for a client visit. Within the policy: public transport is always approved.
+38,software,12.00,APPROVED,Monthly license for the CloudNote Pro plan was purchased. Within the policy: the purchase costs 12.00 EUR (limit 200.00 EUR).
+39,transport,30.00,APPROVED,Monthly public transport pass purchased for December 2026. Within the policy: public transport is always approved.
+40,meal,6.00,APPROVED,Breakfast was purchased at Zlatni Klas Bakery during a business trip. Within the policy: the meal costs 6.00 EUR (limit 30.00 EUR).
